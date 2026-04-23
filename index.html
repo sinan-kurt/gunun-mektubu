@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="tr" data-theme="auto">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Günün Mektubu</title>
+    <meta
+      name="description"
+      content="Her gün değişen, kısa ve anlamlı bir mektup deneyimi."
+    />
+    <meta name="theme-color" content="#fbf4e3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1c1814" media="(prefers-color-scheme: dark)" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%231d4d3a'/%3E%3Ctext x='50' y='66' font-family='Georgia,serif' font-size='52' font-weight='700' text-anchor='middle' fill='%23fbf4e3'%3EG%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Fraunces:opsz,wght,SOFT@9..144,400;9..144,600;9..144,700;9..144,800&display=swap"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Günün Mektubu ana sayfa">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="40" height="40">
+              <rect width="40" height="40" rx="6" fill="currentColor"/>
+              <path d="M8 13 L20 22 L32 13" stroke="var(--paper)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+              <path d="M8 13 V28 H32 V13" stroke="var(--paper)" stroke-width="1.6" fill="none"/>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>Günün Mektubu</strong>
+            <small>Bugün sana iyi gelecek bir mektup var.</small>
+          </span>
+        </a>
+
+        <div class="topbar-tools">
+          <div class="streak" id="streakBadge" aria-live="polite" title="Kaç gündür mektup açıyorsun">
+            <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true">
+              <path d="M10 2 C9 6 4 7 4 12 A6 6 0 0 0 16 12 C16 8 13 7 12 4 C11 6 10 5 10 2 Z" fill="currentColor"/>
+            </svg>
+            <span id="streakCount">0</span>
+            <small>gün</small>
+          </div>
+
+          <button class="ghost-action" id="themeToggle" type="button" aria-label="Temayı değiştir" title="Temayı değiştir (T)">
+            <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" fill="currentColor"/>
+              <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4l1.4-1.4M17 7l1.4-1.4"/>
+              </g>
+            </svg>
+            <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/>
+            </svg>
+          </button>
+
+          <div class="today-badge" aria-live="polite">
+            <span id="weekdayLabel">Bugün</span>
+            <strong id="dateLabel">--</strong>
+          </div>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="letter-stage" aria-labelledby="letterTitle">
+          <div class="stage-toolbar">
+            <div
+              class="category-control"
+              id="categoryControl"
+              role="tablist"
+              aria-label="Mektup kategorileri"
+            ></div>
+
+            <div class="stage-buttons">
+              <button class="ghost-action" id="randomButton" type="button" title="Rastgele bir mektup (R)" aria-label="Rastgele bir mektup">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                  <circle cx="8" cy="8" r="1.4" fill="currentColor"/>
+                  <circle cx="16" cy="16" r="1.4" fill="currentColor"/>
+                  <circle cx="16" cy="8" r="1.4" fill="currentColor"/>
+                  <circle cx="8" cy="16" r="1.4" fill="currentColor"/>
+                  <circle cx="12" cy="12" r="1.4" fill="currentColor"/>
+                </svg>
+              </button>
+              <button class="primary-action" id="openLetterButton" type="button">
+                Mektubu aç
+              </button>
+            </div>
+          </div>
+
+          <article class="letter-card is-sealed" id="letterCard" aria-label="Mektup kartı">
+            <div class="letter-cover" aria-hidden="true">
+              <div class="cover-flap"></div>
+              <div class="cover-wax">
+                <svg viewBox="0 0 140 140" width="130" height="130" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="waxGrad" cx="38%" cy="34%" r="70%">
+                      <stop offset="0%" stop-color="#d57686"/>
+                      <stop offset="55%" stop-color="#8e3d4f"/>
+                      <stop offset="100%" stop-color="#5a2632"/>
+                    </radialGradient>
+                  </defs>
+                  <!-- drips -->
+                  <path d="M70 130 Q62 118 66 106 Q74 112 70 130 Z" fill="#5a2632" opacity="0.8"/>
+                  <path d="M42 112 Q38 100 46 94 Q52 104 42 112 Z" fill="#5a2632" opacity="0.7"/>
+                  <!-- main seal -->
+                  <circle cx="70" cy="64" r="52" fill="url(#waxGrad)"/>
+                  <circle cx="70" cy="64" r="44" fill="none" stroke="rgba(255,253,248,0.55)" stroke-width="1"/>
+                  <circle cx="70" cy="64" r="40" fill="none" stroke="rgba(255,253,248,0.9)" stroke-width="0.6" stroke-dasharray="1 3"/>
+                  <text x="70" y="58" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="11" font-weight="700" fill="#fbf4e3" letter-spacing="2.4">GÜNÜN</text>
+                  <text x="70" y="74" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="11" font-weight="700" fill="#fbf4e3" letter-spacing="1.4">MEKTUBU</text>
+                  <circle cx="70" cy="64" r="3" fill="#fbf4e3" opacity="0.6"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="letter-paper">
+              <div class="letter-meta">
+                <span id="categoryLabel">Mektup</span>
+                <span class="letter-number-wrap">
+                  <span id="letterNumber">No. 001</span>
+                  <span class="letter-total" id="letterTotal"></span>
+                </span>
+              </div>
+
+              <p class="salute">Sevgili okur,</p>
+              <h1 id="letterTitle">Bugünün Mektubu</h1>
+
+              <figure class="quote-block">
+                <blockquote id="letterQuote"></blockquote>
+                <figcaption id="letterSource"></figcaption>
+              </figure>
+
+              <div class="ink-line" aria-hidden="true">
+                <svg viewBox="0 0 400 8" preserveAspectRatio="none" width="100%" height="8">
+                  <path d="M0 4 C80 2, 160 6, 240 4 S400 2, 400 4" fill="none" stroke="currentColor" stroke-width="0.8" stroke-linecap="round"/>
+                </svg>
+              </div>
+
+              <p id="letterBody" class="letter-body"></p>
+
+              <p class="reflection-label">Bugünün küçük niyeti</p>
+              <p id="letterReflection" class="letter-reflection"></p>
+
+              <p class="signature" aria-hidden="true">— <em>sana</em></p>
+
+              <div class="letter-actions">
+                <button class="icon-action" id="favoriteButton" type="button" title="Favoriye al (F)">
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                  </svg>
+                  <span>Favorile</span>
+                </button>
+                <button class="icon-action" id="shareButton" type="button" title="Paylaş (S)">
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <circle cx="6" cy="12" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                    <circle cx="17" cy="6" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                    <circle cx="17" cy="18" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M8 11l7-4M8 13l7 4" stroke="currentColor" stroke-width="1.8"/>
+                  </svg>
+                  <span>Paylaş</span>
+                </button>
+                <button class="icon-action" id="copyButton" type="button" title="Metni kopyala (C)">
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <rect x="8" y="5" width="12" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M4 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                  </svg>
+                  <span>Kopyala</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <p class="shortcuts-hint" aria-hidden="true">
+            <kbd>←</kbd><kbd>→</kbd> gün &nbsp;·&nbsp; <kbd>Boşluk</kbd> aç/kapat &nbsp;·&nbsp; <kbd>F</kbd> favori &nbsp;·&nbsp; <kbd>N</kbd> not &nbsp;·&nbsp; <kbd>R</kbd> rastgele &nbsp;·&nbsp; <kbd>T</kbd> tema
+          </p>
+        </section>
+
+        <aside class="side-panel" aria-label="Mektup detayları">
+          <section class="panel-section">
+            <div class="section-heading">
+              <h2>Takvim</h2>
+              <span id="archiveRange">Son 14 gün</span>
+            </div>
+            <div class="archive-list" id="archiveList"></div>
+          </section>
+
+          <section class="panel-section">
+            <div class="section-heading">
+              <h2>Notun</h2>
+              <div class="heading-actions">
+                <span id="noteStatus">Boş</span>
+                <button class="link-action" id="exportNotesButton" type="button" title="Tüm notları dışa aktar">
+                  Dışa aktar
+                </button>
+              </div>
+            </div>
+            <textarea
+              id="dailyNote"
+              rows="6"
+              maxlength="360"
+              placeholder="Bugünden aklında kalanı yaz..."
+              aria-label="Günün notu"
+            ></textarea>
+            <p class="note-counter" id="noteCounter">0 / 360</p>
+          </section>
+
+          <section class="panel-section">
+            <div class="section-heading">
+              <h2>Favoriler</h2>
+              <span id="favoriteCount">0</span>
+            </div>
+            <div class="favorites-search-wrap">
+              <input
+                type="search"
+                id="favoritesSearch"
+                class="favorites-search"
+                placeholder="Favorilerde ara..."
+                aria-label="Favorilerde ara"
+              />
+            </div>
+            <div class="favorites-list" id="favoritesList"></div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
